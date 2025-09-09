@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import API_URL from '../global';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -6,7 +7,7 @@ export default function Login() {
 
   async function submit(e) {
     e.preventDefault();
-    const res = await fetch('http://localhost:5000/api/auth/login', {
+    const res = await fetch(`${API_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
@@ -14,6 +15,7 @@ export default function Login() {
     const data = await res.json();
     if (data.token) {
       localStorage.setItem('token', data.token);
+      localStorage.setItem('email', email);
       window.location.href = '/';
     } else {
       alert(data.msg || 'Login failed');

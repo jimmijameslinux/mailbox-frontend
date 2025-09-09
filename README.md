@@ -1,12 +1,85 @@
-# React + Vite
+# 📘 Project Documentation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Project Title
+MERN User Registration & Mailbox Application
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📝 Description
+This project is a **MERN stack application** built as part of an assignment.  
+It contains two main modules:  
 
-## Expanding the ESLint configuration
+1. **User Registration & Management** – Handles signup, login, and authentication using JWT.  
+2. **Mailbox Application** – Allows users to send and receive messages (Gmail-like features).  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ Tech Stack
+- **Frontend**: React (Vite), React Router DOM, TailwindCSS  
+- **Backend**: Node.js, Express.js, MongoDB, Mongoose, JWT, bcryptjs, dotenv, cors  
+
+---
+
+## ✨ Features Implemented
+- User Registration with validation  
+- User Login with JWT authentication  
+- Protected routes using middleware  
+- Compose and send messages  
+- Inbox view for received messages  
+- TailwindCSS for UI design  
+
+---
+
+## ⚙️ Setup Instructions
+### Backend
+1. Go to the `backend` folder  
+2. Run `npm install`  
+3. Create a `.env` file with:  
+
+    ```
+    PORT=5000
+    MONGO_URI=your_mongodb_connection_string
+    JWT_SECRET=your_jwt_secret
+    ```
+4. Run `npm start`
+
+### Frontend
+1. Go to the `frontend` folder  
+2. Run `npm install`  
+3. Run `npm run dev`
+
+---
+
+## 🚀 How It Works
+1. Register a new user  
+2. Login to receive a JWT token  
+3. Use the token to access protected routes  
+4. Compose a message and send to another registered user  
+5. View received messages in your inbox  
+
+---
+
+## ✅ Work Completed
+- Backend setup with Express, MongoDB, and JWT  
+- User registration & login APIs  
+- Message sending & receiving APIs  
+- Authentication middleware  
+- Frontend setup with React + Tailwind  
+- UI pages for Register, Login, Inbox, and Compose 
+
+## 🖼️ UI Screenshots
+
+Below are some screenshots of the application:
+
+### 📝 Register Page
+![Register Page](./screenshots/register.png)
+
+### 🔑 Login Page
+![Login Page](./screenshots/login.png)
+
+### 📬 Inbox Page
+![Inbox Page](./screenshots/inbox.png)
+
+### ✉️ Compose Message Page
+![Compose Page](./screenshots/compose.png)
+

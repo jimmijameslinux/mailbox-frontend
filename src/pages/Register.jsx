@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import API_URL from '../global';
 
 export default function Register() {
   const [name,setName]=useState('');
@@ -7,7 +8,7 @@ export default function Register() {
 
   async function submit(e){
     e.preventDefault();
-    const res = await fetch('http://localhost:5000/api/auth/register', {
+    const res = await fetch(`${API_URL}/auth/register`, {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ name,email,password })
@@ -15,6 +16,7 @@ export default function Register() {
     const data = await res.json();
     if(data.token){
       localStorage.setItem('token', data.token);
+      localStorage.setItem('name', name);
       window.location.href='/';
     }else alert('Error');
   }

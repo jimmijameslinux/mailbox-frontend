@@ -1,12 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import API_URL  from '../global';
 
 export default function Inbox(){
   const [msgs,setMsgs] = useState([]);
 
   useEffect(()=>{
     const token = localStorage.getItem('token');
-    fetch('http://localhost:5000/api/messages/inbox',{
-      headers:{ Authorization:'Bearer '+token }
+    if(!token) {
+      window.location.href='/login';
+      return;
+    }
+    fetch(`${API_URL}/messages/inbox`, {
+      headers: { Authorization: 'Bearer ' + token }
     })
     .then(res=>res.json())
     .then(setMsgs);

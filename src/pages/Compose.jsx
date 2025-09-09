@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import API_URL  from '../global';
 
 export default function Compose() {
   const [to, setTo] = useState('');
@@ -8,7 +9,7 @@ export default function Compose() {
   async function submit(e) {
     e.preventDefault();
     const token = localStorage.getItem('token');
-    const res = await fetch('http://localhost:5000/api/messages/compose', {
+    const res = await fetch(`${API_URL}/messages/compose`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -35,7 +36,7 @@ export default function Compose() {
 
         <input className="w-full border p-3 rounded" value={subject} onChange={e => setSubject(e.target.value)} placeholder="Subject" />
         <textarea className="w-full border p-3 rounded" value={body} onChange={e => setBody(e.target.value)} placeholder="Message body" required />
-        <button className="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700">Send</button>
+        <button className="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 cursor-pointer">Send</button>
       </form>
     </div>
   )
