@@ -19,6 +19,12 @@ It contains two main modules:
 - **Backend**: Node.js, Express.js, MongoDB, Mongoose, JWT, bcryptjs, dotenv, cors  
 
 ---
+## 🌍 Live Demo
+
+The project is deployed on **Vercel**.  
+👉 [Click here to view the live app](https://mailbox-frontend-one.vercel.app/)
+
+---
 
 ## ✨ Features Implemented
 - User Registration with validation  
