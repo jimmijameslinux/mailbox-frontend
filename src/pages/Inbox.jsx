@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import API_URL  from '../global';
 
 export default function Inbox(){
   const [msgs,setMsgs] = useState([]);
-
+  const navigate = useNavigate();
   useEffect(()=>{
     const token = localStorage.getItem('token');
     if(!token) {
-      window.location.href='/login';
+      navigate('/login');
       return;
     }
     fetch(`${API_URL}/messages/inbox`, {

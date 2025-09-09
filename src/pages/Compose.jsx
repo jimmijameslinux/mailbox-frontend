@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import API_URL  from '../global';
+import { useNavigate } from 'react-router-dom';
 
 export default function Compose() {
   const [to, setTo] = useState('');
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
+  const navigate = useNavigate();
 
   async function submit(e) {
     e.preventDefault();
@@ -18,7 +20,7 @@ export default function Compose() {
       body: JSON.stringify({ to, subject, body })
     });
     const data = await res.json();
-    if (data._id) window.location.href = '/';
+    if (data._id) navigate('/');
     else alert('Error');
   }
 

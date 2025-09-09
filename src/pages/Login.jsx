@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import API_URL from '../global';
+import { useNavigate } from 'react-router-dom';
+
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   async function submit(e) {
     e.preventDefault();
@@ -16,7 +19,7 @@ export default function Login() {
     if (data.token) {
       localStorage.setItem('token', data.token);
       localStorage.setItem('email', email);
-      window.location.href = '/';
+      navigate('/');
     } else {
       alert(data.msg || 'Login failed');
     }

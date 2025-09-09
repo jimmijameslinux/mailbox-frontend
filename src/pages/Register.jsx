@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import API_URL from '../global';
+import { useNavigate } from 'react-router-dom';
 
 export default function Register() {
   const [name,setName]=useState('');
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
+  const navigate = useNavigate();
 
   async function submit(e){
     e.preventDefault();
@@ -17,7 +19,7 @@ export default function Register() {
     if(data.token){
       localStorage.setItem('token', data.token);
       localStorage.setItem('name', name);
-      window.location.href='/';
+      navigate('/login');
     }else alert('Error');
   }
 
